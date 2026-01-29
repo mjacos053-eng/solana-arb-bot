@@ -1,0 +1,13 @@
+[features]
+seeds = false
+skip-lint = false
+
+[programs.localnet]
+arb_router = "8Vyogk2Gq8nidQrhDJ7h9atZ3Ki9rhuGT8U3zVoU4EvZ"
+
+[programs.mainnet]
+arb_router = "8Vyogk2Gq8nidQrhDJ7h9atZ3Ki9rhuGT8U3zVoU4EvZ"
+
+[provider]
+cluster = "Localnet"
+wallet = "~/.config/solana/id.json"

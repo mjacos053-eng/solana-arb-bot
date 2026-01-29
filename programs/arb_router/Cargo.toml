@@ -1,0 +1,18 @@
+[package]
+name = "arb_router"
+version = "0.1.0"
+description = "Solana arbitrage router (3-hop)"
+edition = "2021"
+
+[lib]
+name = "arb_router"
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+cpi = ["no-entrypoint"]
+default = []
+
+[dependencies]
+anchor-lang = { version = "0.29.0", features = ["init-if-needed"] }
+anchor-spl = { version = "0.29.0", default-features = false, features = ["token"] }

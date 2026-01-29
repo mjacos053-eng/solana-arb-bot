@@ -1,0 +1,5 @@
+[workspace]
+members = [
+  "programs/arb_router",
+]
+resolver = "2"
