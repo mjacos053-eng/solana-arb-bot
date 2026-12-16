@@ -68,7 +68,8 @@ function isPoolEligible(pool: any): boolean {
 
 export async function fetchAndCachePools(): Promise<PoolInfo[]> {
     console.log('🌐 [Meteora] Fetching fresh pool data...');
-    const res = await axios.get(METEORA_POOLS_URL);
+    let res;
+    try { res = await axios.get(METEORA_POOLS_URL); } catch (e: any) { console.warn(`⚠️ [Meteora] API unavailable (${e?.response?.status || e.message}), skipping Meteora pools`); return []; }
     const tokenList = await fetchTokenDecimalsMap();
 
     const allPools = res.data;

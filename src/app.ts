@@ -120,6 +120,7 @@ export class App {
         // Print execution configuration
         this.printExecutionConfig(executionConfig, AMOUNT_IN);
 
+        if (executionConfig.enabled) {
         const baseMint = new PublicKey(BASE_ADDRESS_TOKEN);
         let routerConfig: PublicKey;
         try {
@@ -147,6 +148,7 @@ export class App {
             console.error(`❌ ATA pre-creation failed: ${error.message}`);
             throw error;
         }
+        } else { console.log("⏭️  Skipping router & ATA init (EXECUTION_ENABLED=false)"); }
 
         console.log('\n🚀 Starting arbitrage scanner...\n');
         const scannerMode = (process.env.SCANNER_MODE || 'hybrid').toLowerCase();
