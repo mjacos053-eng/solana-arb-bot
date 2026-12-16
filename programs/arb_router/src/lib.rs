@@ -178,6 +178,8 @@ pub mod arb_router {
         expected_active_bin: i32,
         max_bin_deviation: u16,
     ) -> Result<()> {
+        let expected_owner = Pubkey::from_str(DEX_METEORA_DLMM).map_err(|_| RouterError::InvalidProgram)?;
+        require_keys_eq!(*ctx.accounts.lb_pair.owner, expected_owner, RouterError::InvalidProgram);
         let data = ctx
             .accounts
             .lb_pair
@@ -204,6 +206,8 @@ pub mod arb_router {
         expected_sqrt_price: u128,
         max_deviation_bps: u16,
     ) -> Result<()> {
+        let expected_owner = Pubkey::from_str(DEX_ORCA_WHIRLPOOL).map_err(|_| RouterError::InvalidProgram)?;
+        require_keys_eq!(*ctx.accounts.whirlpool.owner, expected_owner, RouterError::InvalidProgram);
         let data = ctx
             .accounts
             .whirlpool
@@ -223,6 +227,8 @@ pub mod arb_router {
         expected_sqrt_price: u128,
         max_deviation_bps: u16,
     ) -> Result<()> {
+        let expected_owner = Pubkey::from_str(DEX_RAYDIUM_CLMM).map_err(|_| RouterError::InvalidProgram)?;
+        require_keys_eq!(*ctx.accounts.pool_state.owner, expected_owner, RouterError::InvalidProgram);
         let data = ctx
             .accounts
             .pool_state
@@ -253,6 +259,7 @@ pub mod arb_router {
         let header_len_v1 = 8 + RouterConfigV1::SIZE;
         let header_len_v2 = 8 + RouterConfigV2::SIZE;
         require!(data.len() >= header_len_v1, RouterError::InvalidConfig);
+        require!(data.len() < 8 + RouterConfig::SIZE, RouterError::InvalidConfig);
         let (owner, base_mint, bump, is_paused) = if data.len() >= header_len_v2 {
             let config_v2 =
                 RouterConfigV2::try_from_slice(&data[8..header_len_v2]).map_err(|_| RouterError::InvalidConfig)?;
