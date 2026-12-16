@@ -678,6 +678,7 @@ export async function executeAtomicArb(args: {
         baseInstructions.push(depositIx);
         baseSeen.add(instructionKey(depositIx));
         appendUnique(baseInstructions, guardInstructions, baseSeen);
+        const executeIxIndex = baseInstructions.length;
         baseInstructions.push(executeIx);
         baseSeen.add(instructionKey(executeIx));
         baseInstructions.push(withdrawIx);
@@ -819,7 +820,7 @@ export async function executeAtomicArb(args: {
                 hops: hopInstructions,
                 remainingAccounts,
             });
-            baseInstructions[1] = executeIx;
+            baseInstructions[executeIxIndex] = executeIx;
         }
 
         const computeIxs: TransactionInstruction[] = [];

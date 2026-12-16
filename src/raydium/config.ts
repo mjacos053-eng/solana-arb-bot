@@ -25,7 +25,7 @@ export const createRaydiumSDK = async (connection: Connection, params?: { loadTo
     console.warn('Using a free RPC node might cause unexpected errors; strongly suggest using a paid RPC node.');
   }
 
-  console.log(`Connecting to RPC ${connection.rpcEndpoint} in ${cluster}`);
+  console.log(`Connecting to RPC ${new URL(connection.rpcEndpoint).host} in ${cluster}`);
   raydium = await Raydium.load({
     owner,
     connection,

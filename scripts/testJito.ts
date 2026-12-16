@@ -25,7 +25,7 @@ async function testJito() {
     // Get RPC connection
     const rpcEndpoints = getRpcEndpoints();
     const connection = new Connection(rpcEndpoints.execute, 'confirmed');
-    console.log(`🌐 Using RPC: ${rpcEndpoints.execute}\n`);
+    console.log(`🌐 Using RPC: ${new URL(rpcEndpoints.execute).host}\n`);
 
     // Get payer keypair
     const privateKeyBase58 = process.env.PRIVATE_KEY_BASE58;
